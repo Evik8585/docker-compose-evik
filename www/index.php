@@ -37,10 +37,46 @@ header('Cache-Control: no-store');
 if (!$ready) {
     http_response_code(503);
 }
-if (($_GET['format'] ?? '') === 'json') {
-    header('Content-Type: application/json; charset=utf-8');
-    echo json_encode($tables, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-    exit;
-}
 header('Content-Type: text/html; charset=utf-8');
-require __DIR__ . '/view.php';
+
+function html(string $s): string {
+    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+?>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MySQL и PostgreSQL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Таблица Person</h1>
+    <a class="reload" href="./">Обновить</a>
+  </header>
+  <div class="grid">
+  <?php foreach ($tables as $key => $people): ?>
+    <section class="<?= html($key) ?>">
+      <h2><?= html($sources[$key][0]) ?></h2>
+      <?php if ($people === null): ?>
+        <p class="error" role="alert">Запрос не выполнен. Проверьте подключение к базе.</p>
+      <?php else: ?>
+        <p class="status">Строк в таблице: <?= count($people) ?></p>
+        <table aria-label="<?= html($sources[$key][0]) ?>">
+          <thead><tr><th scope="col">ID</th><th scope="col">Имя</th></tr></thead>
+          <tbody>
+          <?php foreach ($people as $person): ?>
+            <tr><td><?= (int) $person['id'] ?></td><td><?= html($person['name']) ?></td></tr>
+          <?php endforeach; ?>
+          </tbody>
+        </table>
+      <?php endif; ?>
+    </section>
+  <?php endforeach; ?>
+  </div>
+</main>
+</body>
+</html>

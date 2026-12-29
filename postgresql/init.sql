@@ -7,3 +7,8 @@ INSERT INTO public.person (name) VALUES
   ('Анна'),
   ('Михаил'),
   ('София');
+
+\getenv reader_password PG_READER_PASSWORD
+CREATE ROLE lab_reader LOGIN PASSWORD :'reader_password';
+GRANT USAGE ON SCHEMA public TO lab_reader;
+GRANT SELECT ON public.person TO lab_reader;

@@ -1,4 +1,3 @@
--- Имена и номера из dump/myDb.sql исходного проекта.
 CREATE TABLE Person (
   id INT NOT NULL PRIMARY KEY,
   name VARCHAR(20) NOT NULL

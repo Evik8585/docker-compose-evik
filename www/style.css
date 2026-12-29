@@ -1,9 +1,8 @@
 * {box-sizing:border-box}
 body {margin:0; color:#152e43; background:#f3f6f7; font:16px/1.5 system-ui,sans-serif}
-main {max-width:970px; margin:clamp(36px,10vh,105px) auto; padding:0 24px}
-header,footer {display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap}
-.label {font-size:12px; font-weight:700; letter-spacing:.14em; color:#426072; margin:0}
-h1 {font-size:clamp(32px,5vw,46px); letter-spacing:-.04em; line-height:1.2; margin:.22em 0 0}
+main {max-width:970px; margin:clamp(26px,5vh,60px) auto; padding:0 24px}
+header {display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap}
+h1 {font-size:clamp(26px,4vw,36px); letter-spacing:-.04em; line-height:1.2; margin:.22em 0 0}
 a {color:#185577; text-underline-offset:4px}
 .reload {background:#143956; color:white; padding:11px 20px; border-radius:7px; text-decoration:none; font-size:15px}
 .reload:hover {background:#20567c}
@@ -11,7 +10,7 @@ a {color:#185577; text-underline-offset:4px}
 section {--accent:#10695e; padding:24px; background:white; border:1px solid #dbe3e5; border-top:4px solid var(--accent); border-radius:10px}
 .postgresql {--accent:#265b98}
 h2 {margin:0; font-size:24px; color:var(--accent); letter-spacing:-.025em}
-.status,footer {font-size:14px; color:#456273}
+.status {font-size:14px; color:#456273}
 .status {margin:4px 0 24px}
 table {border-collapse:collapse; width:100%; table-layout:fixed}
 th,td {padding:12px; text-align:left; overflow-wrap:anywhere; border-bottom:1px solid #e6eaed}

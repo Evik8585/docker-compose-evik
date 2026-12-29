@@ -1,16 +1,15 @@
-name: evik-databases
 services:
   www:
     build: .
     ports:
-      - "127.0.0.1:8001:80"
+      - "127.0.0.1:${WEB_PORT}:80"
     environment:
       MYSQL_DATABASE: myDb
       MYSQL_USER: lab
-      MYSQL_PASSWORD: ${DB_PASSWORD:?Run python lab.py first}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-mysql-demo}
       PGDATABASE: labpg
       PGUSER: lab_reader
-      PGPASSWORD: ${PG_READER_PASSWORD:?Run python lab.py first}
+      PGPASSWORD: ${PG_READER_PASSWORD:-pg-demo}
     depends_on:
       db:
         condition: service_healthy
@@ -22,11 +21,11 @@ services:
     environment:
       MYSQL_DATABASE: myDb
       MYSQL_USER: lab
-      MYSQL_PASSWORD: ${DB_PASSWORD:?Run python lab.py first}
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run python lab.py first}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-mysql-demo}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-mysql-root-demo}
     volumes:
       - ./dump:/docker-entrypoint-initdb.d:ro
-      - persistent:/var/lib/mysql
+      - mysql:/var/lib/mysql
     healthcheck:
       test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h127.0.0.1 -u\"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -e 'SELECT id FROM Person LIMIT 1' >/dev/null"]
       interval: 4s
@@ -37,22 +36,20 @@ services:
   phpmyadmin:
     image: phpmyadmin:5.2-apache
     ports:
-      - "127.0.0.1:8000:80"
+      - "127.0.0.1:${PMA_PORT}:80"
     environment:
       PMA_HOST: db
-      PMA_PORT: "3306"
     depends_on:
       db:
         condition: service_healthy
 
   postgresql:
-    image: ${DOCKERHUB_USER:-local}/evik-postgres:1.0
-    build: ./postgresql
+    image: evik8585/evik-postgres:1.0
     environment:
       POSTGRES_DB: labpg
       POSTGRES_USER: lab_owner
-      POSTGRES_PASSWORD: ${PG_OWNER_PASSWORD:?Run python lab.py first}
-      PG_READER_PASSWORD: ${PG_READER_PASSWORD:?Run python lab.py first}
+      POSTGRES_PASSWORD: ${PG_OWNER_PASSWORD:-pg-owner-demo}
+      PG_READER_PASSWORD: ${PG_READER_PASSWORD:-pg-demo}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -63,5 +60,5 @@ services:
       start_period: 15s
 
 volumes:
-  persistent:
+  mysql:
   pgdata:
